@@ -260,3 +260,22 @@ The current working prototype includes:
 - Presentation.
 - Model evaluation results, if applicable.
 - Final project demonstration.
+
+## 13. API Usage Examples
+
+Make sure the PolyGen backend is running on port 3000.
+
+### Retrieve all saved jobs
+
+Use `curl http://localhost:3000/api/jobs` to retrieve all saved jobs.
+
+### Retrieve a specific job
+
+Replace `YOUR_JOB_ID` with an actual saved Job ID.
+
+Use `curl http://localhost:3000/api/jobs/YOUR_JOB_ID` to retrieve an individual job.
+
+### Handle an unknown Job ID
+
+Use `curl -i http://localhost:3000/api/jobs/unknown-job-id` to test the 404 error response.
+
