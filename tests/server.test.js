@@ -74,3 +74,47 @@ test("GET /api/jobs/:id should return 404 for an unknown job", async () => {
     await new Promise((resolve) => server.close(resolve));
   }
 });
+
+test("POST /api/generate should accept a valid prompt", async () => {
+  const sampleJob = {
+    jobId: "job-new",
+    status: "QUEUED"
+  };
+
+  const { server, baseUrl } = await startTestServer({
+    runPipelineFn: () => sampleJob
+  });
+
+  try {
+    const response = await fetch(`${baseUrl}/api/generate`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        prompt: "Create a blue robot"
+      })
+    });
+
+    const data = await response.json();
+
+    assert.equal(response.status, 200);
+    assert.ok(data);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+});
+
+test("POST /api/generate should reject an empty prompt", async () => {
+  const { server, baseUrl } = await startTestServer();
+
+  try {
+    const response = await fetch(`${baseUrl}/api/generate`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: "" })
+    });
+
+    assert.equal(response.status, 400);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+});

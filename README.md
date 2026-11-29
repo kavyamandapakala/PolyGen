@@ -202,22 +202,30 @@ The viewer supports:
 - Resetting the camera view.
 - Wireframe visualization.
 
+
 ## 9. Running Automated Tests
 
 Run all project tests:
 
 ```bash
-cd ~/PolyGen
 node --test
 ```
 
-Latest recorded test result (November 27, 2026):
+Latest recorded test result (November 29, 2026):
 
-- Total tests: 37
-- Passed: 37
+- Total tests: 39
+- Passed: 39
 - Failed: 0
 
 The automated tests cover prompt processing, generation-provider validation, pipeline execution, job history, job searching, and backend API routes.
+
+Backend API tests include:
+- Retrieving all saved jobs.
+- Retrieving an individual job.
+- Handling unknown Job IDs.
+- Accepting valid generation prompts.
+- Rejecting empty generation prompts.
+
 
 ## 10. Current Development Status
 
